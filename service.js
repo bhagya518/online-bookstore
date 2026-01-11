@@ -2,6 +2,9 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
+// Load environment variables
+require('dotenv').config();
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -22,7 +25,7 @@ app.get('/api/health', async (req, res) => {
       },
       uptime: process.uptime(),
       memory: process.memoryUsage(),
-      version: '1.0.0'
+      version: process.env.npm_package_version || '1.0.0'
     });
   } catch (error) {
     res.status(503).json({
@@ -34,9 +37,10 @@ app.get('/api/health', async (req, res) => {
 });
 
 /* 🔹 MongoDB Atlas Connection */
-mongoose.connect(
-  "mongodb+srv://bhagyashrihiremath11_db_user:TUqb8QkJR8iSEykd@cluster0.zne9yxm.mongodb.net/bookstore?appName=Cluster0"
-)
+const mongoURI = process.env.MONGODB_URI || "mongodb+srv://bhagyashrihiremath11_db_user:TUqb8QkJR8iSEykd@cluster0.zne9yxm.mongodb.net/bookstore?appName=Cluster0";
+const PORT = process.env.PORT || 10000;
+
+mongoose.connect(mongoURI)
 .then(() => console.log("MongoDB Atlas Connected"))
 .catch(err => console.error(err));
 
@@ -114,6 +118,7 @@ app.get("/orders/:username", async (req, res) => {
 
 /* ================= SERVER ================= */
 
-app.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
