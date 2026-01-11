@@ -1,0 +1,33 @@
+services:
+  # Web Service
+  - type: web
+    name: bookstore-web
+    env: node
+    buildCommand: "npm install"
+    startCommand: "node service.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        value: ${MONGODB_URI}
+    healthCheckPath: /api/health
+    autoDeploy: true
+    
+  # MongoDB Service (if using Render's managed MongoDB)
+  - type: pserv
+    name: bookstore-db
+    env: docker
+    dockerfilePath: ./docker/mongodb.Dockerfile
+    envVars:
+      - key: MONGO_INITDB_ROOT_USERNAME
+        value: ${MONGO_ROOT_USERNAME}
+      - key: MONGO_INITDB_ROOT_PASSWORD
+        value: ${MONGO_ROOT_PASSWORD}
+      - key: MONGO_INITDB_DATABASE
+        value: bookstore
+    disk:
+      name: bookstore-data
+      mountPath: /data/db
+      sizeGB: 10

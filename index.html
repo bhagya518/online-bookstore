@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Book Store - Novels & Classics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- AUTH SECTION -->
+  <div class="auth-box">
+    <h2>📚 Online Book Store</h2>
+    <p style="color: #666; margin-bottom: 20px;">Discover your next favorite novel</p>
+
+    <input id="username" placeholder="Enter your username">
+    <input id="password" placeholder="Enter your password" type="password">
+
+    <div class="auth-buttons">
+      <button onclick="register()">Register</button>
+      <button onclick="login()">Login</button>
+    </div>
+
+    <p id="auth-msg"></p>
+  </div>
+
+  <!-- STORE SECTION -->
+  <div id="store" class="hidden">
+    <!-- Store Header -->
+    <div class="store-header">
+      <h3>📖 Available Books</h3>
+      <div class="nav-buttons">
+        <button class="view-cart-btn" onclick="goToCart()">🛒 View Cart (<span id="cart-count">0</span>)</button>
+        <button class="view-cart-btn" onclick="goToOrders()">📋 View Orders</button>
+      </div>
+    </div>
+
+    <!-- Books Grid -->
+    <div id="books" class="book-grid"></div>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+      <div class="stat-card">
+        <h4>🛒 Cart Total</h4>
+        <p>₹<span id="cart-total">0</span></p>
+      </div>
+      <div class="stat-card">
+        <h4>📚 Books Available</h4>
+        <p>12 Novels</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

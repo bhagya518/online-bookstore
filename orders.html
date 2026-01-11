@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History - Online Book Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Navigation -->
+  <div class="store-header">
+    <h3>📋 Order History</h3>
+    <div class="nav-buttons">
+      <button class="view-cart-btn" onclick="goToStore()">🏠 Back to Store</button>
+      <button class="view-cart-btn" onclick="goToCart()">🛒 View Cart</button>
+    </div>
+  </div>
+
+  <!-- Orders Content -->
+  <div class="orders-page">
+    <div id="orders" class="orders-list-full"></div>
+  </div>
+
+</div>
+
+<script src="orders.js"></script>
+</body>
+</html>

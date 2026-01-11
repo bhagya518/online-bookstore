@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Online Book Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Navigation -->
+  <div class="store-header">
+    <h3>🛒 Shopping Cart</h3>
+    <div class="nav-buttons">
+      <button class="view-cart-btn" onclick="goToStore()">🏠 Back to Store</button>
+      <button class="view-cart-btn" onclick="goToOrders()">📋 View Orders</button>
+    </div>
+  </div>
+
+  <!-- Cart Content -->
+  <div class="cart-page">
+    <div id="cart-items" class="cart-items-full"></div>
+    
+    <div class="cart-summary-full">
+      <div class="summary-content">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>₹<span id="subtotal">0</span></span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (5%):</span>
+          <span>₹<span id="tax">0</span></span>
+        </div>
+        <div class="summary-row total-row">
+          <span><strong>Total:</strong></span>
+          <span><strong>₹<span id="total">0</span></strong></span>
+        </div>
+        <button class="order-btn" onclick="placeOrder()">🛍️ Place Order</button>
+        <button class="clear-cart-btn" onclick="clearCart()">🗑️ Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="cart.js"></script>
+</body>
+</html>
