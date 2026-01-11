@@ -5,10 +5,36 @@ const cors = require("cors");
 // Load environment variables
 require('dotenv').config();
 
+// Import metrics
+const { 
+  register, 
+  requestMetrics, 
+  updateAppMetrics, 
+  trackCartOperation,
+  updateActiveConnections 
+} = require('./metrics');
+
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
+
+// Add metrics middleware
+app.use(requestMetrics);
+
+// Track active connections
+let activeConnectionsCount = 0;
+app.use((req, res, next) => {
+  activeConnectionsCount++;
+  updateActiveConnections(activeConnectionsCount);
+  
+  res.on('finish', () => {
+    activeConnectionsCount--;
+    updateActiveConnections(activeConnectionsCount);
+  });
+  
+  next();
+});
 
 /* 🔹 Health Check Endpoint */
 app.get('/api/health', async (req, res) => {
@@ -116,9 +142,42 @@ app.get("/orders/:username", async (req, res) => {
   res.json(orders);
 });
 
+/* ================= METRICS ================= */
+
+// Prometheus metrics endpoint
+app.get('/metrics', async (req, res) => {
+  try {
+    // Update application metrics before serving
+    await updateAppMetrics(User, Book, Order);
+    res.set('Content-Type', register.contentType);
+    res.end(await register.metrics());
+  } catch (error) {
+    res.status(500).end(error.message);
+  }
+});
+
 /* ================= SERVER ================= */
+
+const METRICS_PORT = process.env.METRICS_PORT || 9101;
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`Metrics available at http://localhost:${METRICS_PORT}/metrics`);
+});
+
+// Start metrics server on separate port
+const metricsApp = express();
+metricsApp.get('/metrics', async (req, res) => {
+  try {
+    await updateAppMetrics(User, Book, Order);
+    res.set('Content-Type', register.contentType);
+    res.end(await register.metrics());
+  } catch (error) {
+    res.status(500).end(error.message);
+  }
+});
+
+metricsApp.listen(METRICS_PORT, () => {
+  console.log(`Metrics server running at http://localhost:${METRICS_PORT}`);
 });
